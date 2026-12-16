@@ -30,7 +30,6 @@ window.PORTFOLIO = {
     {
       id: 'doppelnet', rail: 'projets', title: 'DoppelNet', kicker: 'PTUT · Projet tutoré', year: '2026 – 2027', format: 'En cours',
       role: 'Chef de projet · Copie Proxmox · Sécurité', art: { motif: 'mirror', color: '#00a3c4' },
-      image: 'assets/projets/doppelnet-cover.webp',
       logline: "« Cassez tout. C'est une copie. » Une copie isolée d'un vrai réseau dans Proxmox, pour tester un changement avant de le faire en production.",
       synopsis: "Le constat vient de mon stage : une entreprise sans plateforme de test, et des changements jamais testés avant la prod. En SAÉ, c'est pareil : une maquette montée à la main est longue et jamais identique. DoppelNet relève l'infra réelle, la reconstruit dans un Proxmox isolé, applique le changement sur la copie, rejoue les tests et donne deux scores : fidélité de la copie et résilience après l'opération. Une IA locale aide à construire et à lire les résultats, mais c'est toujours un humain qui décide. Je suis chef de projet, et je porte aussi la copie Proxmox, la sécurité et le site vitrine.",
       cast: ['Mano Lecocq : chef de projet, copie Proxmox, sécurité, site vitrine', 'Ewen Reggio : IA, responsable technique', 'Lucas Promayon : serveur et interface web', 'Romain Rozanska : agents et réseau'],
@@ -44,9 +43,6 @@ window.PORTFOLIO = {
         { t: 'La sécurité dès le niveau 0', d: "Copie sans aucun chemin vers le réel ni Internet, agents en lecture seule et connexion sortante en mTLS, secrets masqués avant l'IA, jeton API Proxmox restreint. C'est aussi la base de l'analyse de risques (AMDEC)." },
         { t: 'Le boîtier', d: "Un concept de produit : deux modules en forme de D, la Source qui lit le réseau du client et la Copie qui fait tourner Proxmox, reliés par un seul cordon. Débranché, la copie est isolée. Plans d'impression 3D et estimation des pièces à la clé." },
         { t: 'Le pitch', d: "Le 7 décembre, 5 minutes et 11 slides : « Tester sur la copie, avant de toucher au vrai ». Prochaine étape : l'affiche le 15 janvier, puis la démo du POC le 9 juin 2027." }
-      ],
-      gallery: [
-        { src: 'assets/projets/doppelnet-affiche.webp', cap: "L'affiche du jalon J3" }
       ],
       takeaway: "Gérer quatre personnes sur neuf mois, c'est autre chose qu'un TP de quatre heures. J'apprends à trancher, à écrire ce qu'on a décidé et à dire non à une fonctionnalité quand le planning ne suit pas. Et sur la partie copie, j'ai compris qu'un secret oublié dans une config suffit à tout faire tomber.",
       link: { label: 'Voir le site', url: 'https://doppelnet.vercel.app' }
