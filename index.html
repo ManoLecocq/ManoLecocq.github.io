@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mano Lecocq | Portfolio</title>
+<meta name="description" content="Portfolio de Mano Lecocq, étudiant en BUT R&amp;T cybersécurité et alternant chez Thales à Valence.">
+<meta name="theme-color" content="#0b0b0d">
+<meta property="og:title" content="Mano Lecocq | Portfolio">
+<meta property="og:description" content="Réseaux, pare-feux, VPN et supervision. BUT R&amp;T cybersécurité, alternant chez Thales.">
+<meta property="og:image" content="assets/mano-avatar.webp">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%230b0b0d'/%3E%3Cpath d='M14 54V10h9l9 22 9-22h9v44h-8V28l-7 17h-6l-7-17v26z' fill='%23e50914'/%3E%3C/svg%3E">
+<link rel="preload" href="assets/fonts/bebas-neue.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/manrope.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css">
+<script src="portfolio.config.js" defer></script>
+<script src="app.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Aller au contenu</a>
+<div class="grain" aria-hidden="true"></div>
+
+<!-- Générique d'ouverture -->
+<div id="opening" role="dialog" aria-label="Générique d'ouverture">
+  <button class="skip-intro" type="button">Passer l'intro ⏭</button>
+  <div class="opening-stage">
+    <div class="opening-logo" aria-hidden="true"><span>M</span></div>
+    <div class="opening-studio">UN PORTFOLIO ORIGINAL</div>
+    <h1 class="opening-title" data-name></h1>
+    <div class="opening-sub">RÉSEAUX &amp; CYBERSÉCURITÉ</div>
+    <button type="button" class="play-start btn btn-white"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16l13-8z"/></svg>Lecture</button>
+  </div>
+  <img class="opening-portrait" alt="">
+</div>
+
+<!-- Qui regarde ? -->
+<div id="profiles" role="dialog" aria-label="Choisir une vue" hidden>
+  <div class="profiles-inner">
+    <h2>Qui regarde ?</h2>
+    <div class="profile-grid">
+      <button data-profile="recruiter"><span class="avatar av-red"><svg viewBox="0 0 64 64"><circle cx="22" cy="26" r="4"/><circle cx="42" cy="26" r="4"/><path d="M20 42q12 9 24 0" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></svg></span><b>Recruteur</b><small>L'essentiel en 1 min</small></button>
+      <button data-profile="tech"><span class="avatar av-blue"><svg viewBox="0 0 64 64"><path d="M22 22l-10 10 10 10M42 22l10 10-10 10M36 18l-8 28" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><b>Technique</b><small>Les projets en détail</small></button>
+      <button data-profile="journey"><span class="avatar av-yellow"><svg viewBox="0 0 64 64"><rect x="14" y="18" width="36" height="28" rx="3" fill="none" stroke="currentColor" stroke-width="4"/><path d="M14 26h36M22 18l4 8M32 18l4 8M42 18l4 8" stroke="currentColor" stroke-width="3"/></svg></span><b>Parcours</b><small>Saison par saison</small></button>
+      <button data-profile="main"><span class="avatar av-photo"><img alt=""></span><b>Tout voir</b><small>Le portfolio complet</small></button>
+    </div>
+  </div>
+</div>
+
+<header id="topbar">
+  <a href="#top" class="brand" aria-label="Retour en haut">MANO LECOCQ</a>
+  <nav aria-label="Sections">
+    <a href="#rows">Accueil</a><a href="#projets">Projets</a><a href="#competences">Compétences</a><a href="#but">BUT</a><a href="#parcours">Parcours</a><a href="#contact">Contact</a>
+  </nav>
+  <div class="top-right">
+    <button id="menu-toggle" type="button" aria-expanded="false" aria-label="Ouvrir le menu">☰</button>
+    <button class="top-avatar" id="switch-profile" type="button" aria-label="Changer de profil"><img alt=""></button>
+  </div>
+</header>
+
+<main id="main">
+  <!-- Billboard -->
+  <section class="hero" id="top">
+    <div class="hero-bg" aria-hidden="true"></div>
+    <div class="hero-photo" aria-hidden="true"><img id="hero-photo" alt=""></div>
+    <div class="hero-shade" aria-hidden="true"></div>
+    <div class="hero-copy">
+      <div class="series-tag"><span class="m">M</span><span>S É R I E</span></div>
+      <h1 class="hero-title" data-name></h1>
+      <div class="hero-meta" id="hero-meta"></div>
+      <p class="hero-intro" id="hero-intro"></p>
+      <div class="hero-actions">
+        <button id="play-reel" class="btn btn-white" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16l13-8z"/></svg>Bande-annonce</button>
+        <a class="btn btn-grey" href="#personnage"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 11v6M12 7.2v.1" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>Plus d'infos</a>
+      </div>
+    </div>
+    <div class="hero-rating" aria-hidden="true"><span>BUT 3</span></div>
+  </section>
+
+  <div id="rows">
+    <div id="project-rows"></div>
+
+    <section class="row" id="competences" aria-labelledby="h-top">
+      <div class="row-head"><h2 id="h-top">Top 3 de mes compétences</h2></div>
+      <div class="top3" id="top3"></div>
+      <div class="toolkit" id="toolkit" aria-label="Outils"></div>
+    </section>
+
+    <section class="row" id="certifs" aria-labelledby="h-cert">
+      <div class="row-head"><h2 id="h-cert">Certifications</h2></div>
+      <div class="rail-wrap"><div class="rail cert-rail" id="cert-rail"></div></div>
+    </section>
+  </div>
+
+  <section class="block" id="but" aria-labelledby="h-but">
+    <div class="season-head">
+      <div><div class="kicker">LA SÉRIE COMPLÈTE</div><h2 id="h-but">Mes 5 compétences BUT</h2></div>
+      <div class="season-select but-tabs" role="tablist" aria-label="Compétences" id="but-tabs"></div>
+    </div>
+    <div class="but-panel" id="but-panel" role="tabpanel"></div>
+  </section>
+
+  <section class="block" id="personnage" aria-labelledby="h-perso">
+    <div class="perso">
+      <div class="perso-photo"><img id="about-photo" alt=""><span class="perso-caption">Dans le rôle principal</span></div>
+      <div class="perso-copy">
+        <div class="kicker">LE PERSONNAGE</div>
+        <h2 id="h-perso">À propos</h2>
+        <div id="about-copy"></div>
+        <dl class="facts" id="facts"></dl>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="parcours" aria-labelledby="h-parcours">
+    <div class="season-head">
+      <div><div class="kicker">ÉPISODES</div><h2 id="h-parcours">Mon parcours</h2></div>
+      <div class="season-select" role="tablist" aria-label="Saisons" id="season-tabs"></div>
+    </div>
+    <p class="season-period" id="season-period"></p>
+    <ol class="episode-list" id="episode-list"></ol>
+    <div class="coming"><span class="badge-soon">PROCHAINEMENT</span><b>Saison 3</b><span id="coming-text">La suite reste à écrire.</span></div>
+  </section>
+
+  <section class="block" id="cv" aria-labelledby="h-cv">
+    <div class="kicker">FICHE TECHNIQUE</div>
+    <h2 id="h-cv">Le CV en bref</h2>
+    <div class="cv-grid">
+      <div><h3>Formation</h3><div id="cv-edu"></div></div>
+      <div><h3>Expérience</h3><div id="cv-exp"></div></div>
+      <div><h3>Certifications</h3><div id="cv-cert"></div></div>
+      <div><h3>Outils</h3><div id="cv-tools" class="chips"></div></div>
+    </div>
+    <a id="resume-link" class="btn btn-grey" hidden>Télécharger mon CV ↗</a>
+  </section>
+
+  <section class="contact" id="contact" aria-labelledby="h-contact">
+    <div class="contact-inner">
+      <div class="kicker">ÉPISODE SUIVANT</div>
+      <h2 id="h-contact">Et si on travaillait<br>ensemble ?</h2>
+      <p>Une question, une alternance, un projet : je réponds vite.</p>
+      <div class="contact-links" id="contact-links"></div>
+      <button id="replay" class="btn-link" type="button">↺ Revoir le générique</button>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="foot-links"><a href="#projets">Projets</a><a href="#competences">Compétences</a><a href="#parcours">Parcours</a><a href="#contact">Contact</a></div>
+  <p><span id="copyright"></span> · Basé sur le template The H Portfolio (Ameer Hamza, licence MIT) · Polices Bebas Neue et Manrope (licence OFL)</p>
+</footer>
+
+<!-- Fiche projet -->
+<dialog id="project-dialog" aria-labelledby="pd-title">
+  <button type="button" class="close" aria-label="Fermer">✕</button>
+  <div class="pd-banner" id="pd-banner">
+    <div class="pd-art" id="pd-art"></div>
+    <div class="pd-banner-copy">
+      <div class="pd-kicker" id="pd-kicker"></div>
+      <h2 id="pd-title"></h2>
+      <div class="pd-actions" id="pd-actions"></div>
+    </div>
+  </div>
+  <div class="pd-body">
+    <div class="pd-main">
+      <div class="pd-meta" id="pd-meta"></div>
+      <p class="pd-logline" id="pd-logline"></p>
+      <p id="pd-synopsis"></p>
+    </div>
+    <aside class="pd-side" id="pd-side"></aside>
+  </div>
+  <div class="pd-section">
+    <h3>Épisodes</h3>
+    <ol class="pd-episodes" id="pd-episodes"></ol>
+  </div>
+  <div class="pd-section" id="pd-gallery-wrap" hidden>
+    <h3>Images du tournage</h3>
+    <div class="pd-gallery" id="pd-gallery"></div>
+  </div>
+  <div class="pd-section pd-take">
+    <h3>Ce que j'en retiens</h3>
+    <p id="pd-take"></p>
+    <div class="chips" id="pd-stack"></div>
+  </div>
+</dialog>
+
+<!-- Bande-annonce -->
+<dialog id="reel" aria-label="Bande-annonce">
+  <div class="reel-bg" id="reel-bg" aria-hidden="true"></div>
+  <div class="reel-bars" id="reel-bars"></div>
+  <button type="button" class="close" aria-label="Fermer">✕</button>
+  <div class="reel-stage">
+    <div class="reel-kicker" id="reel-kicker"></div>
+    <h2 id="reel-title"></h2>
+    <p id="reel-text"></p>
+  </div>
+  <div class="reel-controls">
+    <button id="reel-prev" aria-label="Précédent">⏮</button>
+    <button id="reel-pause" aria-label="Pause">❚❚</button>
+    <button id="reel-next" aria-label="Suivant">⏭</button>
+  </div>
+</dialog>
+
+<noscript><p style="padding:40px;color:#fff">Ce portfolio a besoin de JavaScript pour s'afficher.</p></noscript>
+</body>
+</html>
