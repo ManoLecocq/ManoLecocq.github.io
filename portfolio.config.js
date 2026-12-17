@@ -285,10 +285,10 @@ window.PORTFOLIO = {
   ],
 
   certifications: [
-    { title: 'CCNA 1', org: 'Cisco Networking Academy', detail: 'Introduction to Networks (ITN)', status: 'Obtenue' },
-    { title: 'CCNA 2', org: 'Cisco Networking Academy', detail: 'Switching, Routing & Wireless Essentials (SRWE)', status: 'Obtenue' },
-    { title: 'Active Directory', org: 'Microsoft Applied Skills', detail: 'Administer Active Directory Domain Services', status: 'Prochainement' },
-    { title: 'Purview', org: 'Microsoft Applied Skills', detail: 'Protéger les informations dans Microsoft 365 Copilot', status: 'Prochainement' }
+    { title: 'CCNA 1', org: 'Cisco Networking Academy', detail: 'Introduction to Networks (ITN) · BUT 3', status: 'Obtenue' },
+    { title: 'CCNA 2', org: 'Cisco Networking Academy', detail: 'Switching, Routing & Wireless Essentials (SRWE) · BUT 3', status: 'Obtenue' },
+    { title: 'Active Directory', org: 'Microsoft Applied Skills', detail: 'Administer Active Directory Domain Services', status: 'Obtenue' },
+    { title: 'Ethical Hacker', org: 'Cisco Networking Academy', detail: 'Tests d\'intrusion et piratage éthique · BUT 2', status: 'Obtenue' }
   ],
 
   seasons: [
@@ -299,11 +299,13 @@ window.PORTFOLIO = {
       { title: 'QuizLink', meta: 'SAÉ · BUT 2', text: "Appli Android et serveur Java en TCP.", project: 'quizlink' },
       { title: 'Premier CTF', meta: 'Pentest · BUT 2', text: "Du scan nmap au flag root sur une machine vulnérable." },
       { title: 'Web sécurisé', meta: 'Cyber 11 · BUT 2', text: "HTTPS, reverse proxy, répartition de charge et faille CSRF corrigée." },
-      { title: 'CCNA 1 et 2', meta: 'Cisco Networking Academy', text: "Les deux premiers modules du CCNA validés." },
+      { title: 'Ethical Hacker', meta: 'Cisco Networking Academy · BUT 2', text: "Certification Cisco sur les tests d'intrusion et le piratage éthique." },
       { title: 'Premier passage chez Thales', meta: 'Stage · mars – juin 2026', text: "Découverte des équipes infrastructure du site de Valence." }
     ]},
     { name: 'Saison 2', title: "BUT 3 et alternance", period: '2026 – 2027', episodes: [
       { title: 'Thales Hosting', meta: 'Septembre 2026', text: "Retour chez Thales, en alternance cette fois.", project: 'thales' },
+      { title: 'CCNA 1 et 2', meta: 'Cisco Networking Academy', text: "Les deux premiers modules du CCNA validés." },
+      { title: 'Active Directory', meta: 'Microsoft Applied Skills', text: "Badge obtenu sur l'administration d'Active Directory." },
       { title: 'DoppelNet commence', meta: 'Octobre 2026', text: "Sujet choisi, charte graphique, découpage en 86 tâches.", project: 'doppelnet' },
       { title: 'Cloud & DevOps', meta: 'Novembre 2026', text: "Azure en trois façons, puis OpenStack en Bash.", project: 'cloud' },
       { title: 'Linux blindé', meta: 'Novembre – décembre 2026', text: "Quatre TP, du chiffrement du disque à AppArmor.", project: 'linux' },
