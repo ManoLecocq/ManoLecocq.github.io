@@ -164,9 +164,41 @@
   c.toolkit.forEach(x => $('cv-tools').append(make('span', '', x)));
   if (safe(c.resume)) { const r = $('resume-link'); r.hidden = false; r.href = c.resume; r.target = '_blank'; r.rel = 'noopener'; }
 
-  /* ---------- Contact ---------- */
-  const contacts = [['Email', c.email ? 'mailto:' + c.email : '', 'btn-white'], ['LinkedIn', c.links.linkedin, 'btn-grey'], ['GitHub', c.links.github, 'btn-grey']];
-  contacts.forEach(([n, u, cls]) => { if (!safe(u)) return; const a = make('a', 'btn ' + cls, n + ' ↗'); a.href = u; if (/^https?:/.test(u)) { a.target = '_blank'; a.rel = 'noopener noreferrer'; } $('contact-links').append(a); });
+  /* ---------- Contact (formulaire façon inscription Netflix) ---------- */
+  const okMail = v => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);
+  $('signup-start').addEventListener('submit', e => {
+    e.preventDefault(); const v = $('f-email-start').value.trim();
+    if (!okMail(v)) { $('err-start').textContent = 'Entrez une adresse e-mail valide.'; $('f-email-start').focus(); return; }
+    $('err-start').textContent = ''; $('f-email').value = v;
+    $('signup-start').hidden = true; $('signup').hidden = false; $('f-prenom').focus();
+  });
+  $('signup').addEventListener('submit', async e => {
+    e.preventDefault(); const f = e.target, err = $('err-form');
+    const d = Object.fromEntries(new FormData(f));
+    if (d._honey) return;
+    const miss = [['prenom', 'votre prénom'], ['nom', 'votre nom'], ['message', 'un message']].find(([k]) => !String(d[k] || '').trim());
+    if (miss) { err.textContent = 'Il manque ' + miss[1] + '.'; f.elements[miss[0]].focus(); return; }
+    if (!okMail(d.email)) { err.textContent = 'Entrez une adresse e-mail valide.'; f.elements.email.focus(); return; }
+    err.textContent = '';
+    const btn = $('f-send'); btn.disabled = true; btn.textContent = 'Envoi…';
+    const cf = c.contactForm || {};
+    const finish = text => { f.hidden = true; const dn = $('signup-done'); if (text) $('done-text').textContent = text; dn.hidden = false; dn.focus(); };
+    try {
+      if (!cf.endpoint) throw new Error('no-endpoint');
+      const body = { name: d.prenom + ' ' + d.nom, email: d.email, entreprise: d.entreprise || '-', objet: d.objet, message: d.message, _subject: 'Portfolio : ' + d.objet + ' de ' + d.prenom + ' ' + d.nom, _template: 'table', _captcha: 'false', _replyto: d.email };
+      const r = await fetch(cf.endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(body) });
+      const res = await r.json().catch(() => ({}));
+      if (!r.ok || res.success === false || res.success === 'false') throw new Error('send');
+      finish('Merci ' + d.prenom + ', votre message est bien arrivé. Je vous réponds très vite.');
+    } catch (x) {
+      if (c.email && okMail(c.email)) {
+        const sub = encodeURIComponent('Portfolio : ' + d.objet + ' de ' + d.prenom + ' ' + d.nom);
+        const bd = encodeURIComponent(d.message + '\n\n' + d.prenom + ' ' + d.nom + (d.entreprise ? ' (' + d.entreprise + ')' : '') + '\n' + d.email);
+        location.href = 'mailto:' + c.email + '?subject=' + sub + '&body=' + bd;
+        finish("Votre logiciel de messagerie s'ouvre avec le message prêt à partir.");
+      } else { err.textContent = cf.endpoint ? "Le message n'a pas pu partir. Réessayez dans un instant." : "Le formulaire n'est pas encore activé. En attendant, retrouvez-moi sur GitHub (lien en bas de page)."; btn.disabled = false; btn.textContent = 'Envoyer le message'; }
+    }
+  });
 
   /* ---------- Fiche projet ---------- */
   const pd = $('project-dialog');
@@ -197,6 +229,11 @@
 
   /* ---------- Rails ---------- */
   document.querySelectorAll('.rail-btn').forEach(b => b.onclick = () => { const rail = b.parentElement.querySelector('.rail'); rail.scrollBy({ left: Number(b.dataset.dir) * rail.clientWidth * .8, behavior: reduced ? 'auto' : 'smooth' }); });
+  document.querySelectorAll('.rail-wrap').forEach(w => {
+    const rail = w.querySelector('.rail'), prev = w.querySelector('.rail-btn.prev'), next = w.querySelector('.rail-btn.next'); if (!rail || !prev) return;
+    const upd = () => { const max = rail.scrollWidth - rail.clientWidth; prev.classList.toggle('off', rail.scrollLeft <= 4); next.classList.toggle('off', rail.scrollLeft >= max - 4); };
+    rail.addEventListener('scroll', upd, { passive: true }); addEventListener('resize', upd); upd(); setTimeout(upd, 600);
+  });
 
   /* ---------- Générique et profils ---------- */
   const open = $('opening'), profiles = $('profiles');
@@ -211,11 +248,10 @@
   document.querySelector('.play-start').onclick = () => stage('profiles');
   $('replay').onclick = () => { stage('opening'); window.scrollTo(0, 0); };
   $('switch-profile').onclick = () => stage('profiles');
-  const targets = { main: 'top', recruiter: 'personnage', tech: 'projets', journey: 'parcours' };
+  const targets = { main: 'top', projects: 'projets', journey: 'parcours', cv: 'cv' };
   document.querySelectorAll('[data-profile]').forEach(b => b.onclick = () => {
     stage('home'); const prof = b.dataset.profile;
     requestAnimationFrame(() => { $(targets[prof]).scrollIntoView({ behavior: reduced ? 'auto' : 'smooth' }); });
-    if (prof === 'recruiter') setTimeout(() => $('cv').classList.add('in'), 400);
   });
   document.addEventListener('keydown', e => {
     if (!open.hidden && (e.key === 'Enter' || e.key === 'Escape')) { e.preventDefault(); stage('profiles'); }

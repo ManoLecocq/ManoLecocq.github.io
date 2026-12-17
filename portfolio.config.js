@@ -6,6 +6,9 @@ window.PORTFOLIO = {
   email: '',                                   // ex. 'mano.lecocq@exemple.fr'
   links: { github: 'https://github.com/ManoLecocq', linkedin: '' },
   resume: '',                                  // ex. 'assets/CV-Mano-Lecocq.pdf'
+  // Formulaire de contact : les messages arrivent par mail via FormSubmit (gratuit, sans compte).
+  // Remplace l'adresse ci-dessous par la tienne, puis clique sur le lien d'activation reçu au premier envoi.
+  contactForm: { endpoint: '' },             // ex. 'https://formsubmit.co/ajax/ton.adresse@mail.fr'
   portrait: 'assets/mano-cutout.webp',
   avatar: 'assets/mano-avatar.webp',
 
